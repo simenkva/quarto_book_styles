@@ -4,16 +4,18 @@
 
 /*-- scss:rules --*/
 
-// Chapter and section numbers in headings, colored by the palette entry
-// section-number in _brand.yml. Quarto gives all section numbers, including
-// those in the table of contents, a muted text color; this leaves the table
-// of contents as it is. (The heading text color, $headings-color, is set in
-// the generated _brand-light.scss and _brand-dark.scss.)
-@if global-variable-exists(brand-section-number) {
+// Chapter and section numbers in headings: the heading color mixed with
+// section-number-mix percent of the page color (_brand.yml), computed by
+// brand_colors.py and passed on by the generated _brand-light.scss and
+// _brand-dark.scss as $section-number-color (along with the heading text
+// color, $headings-color). Quarto gives all
+// section numbers, including those in the table of contents, a muted text
+// color; this leaves the table of contents as it is.
+@if global-variable-exists(section-number-color) {
   h1, h2, h3, h4, h5, h6 {
     .header-section-number,
     .chapter-number {
-      color: $brand-section-number;
+      color: $section-number-color;
     }
   }
 }

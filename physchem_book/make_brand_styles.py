@@ -7,18 +7,21 @@ _quarto.yml). It writes:
     _brand-dark.scss    theme defaults for Darkly (dark theme)
     _brand-epub.css     link, heading, section number and badge colors for
                         the EPUB
+    _brand-pdf.tex      every color as a LaTeX color brand-NAME, light values
 
-Why: Flatly and Darkly set their own page, text, link and heading colors, and Quarto
-reads those before the colors of _brand.yml, so the theme's values win. A
-theme file listed after the Bootswatch theme wins over it, but cannot refer to
-brand variables, which are not defined yet at that point. So the values are
-written out here. The generated files are not under version control; edit
-_brand.yml, not them.
+Why: Flatly and Darkly set their own page, text, link and heading colors, and
+Quarto reads those before the colors of _brand.yml, so the theme's values win.
+A theme file listed after the Bootswatch theme wins over it, but cannot refer
+to brand variables, which are not defined yet at that point. So the values are
+written out here. The EPUB and the PDF get no brand colors from Quarto at all.
+All colors come from brand_colors.py, which resolves palette names, flips
+colors for the dark theme and computes mixed colors (section numbers). The
+generated files are not under version control; edit _brand.yml, not them.
 """
 
 from pathlib import Path
 
-from brand_colors import brand_colors
+from brand_colors import brand_colors, mix
 
 HERE = Path(__file__).parent
 HEADER = "Generated from _brand.yml by make_brand_styles.py. Do not edit."
@@ -35,21 +38,16 @@ def theme_scss(mode):
         f"$link-color: {c['link']};",
         f"$headings-color: {c['headings']};",
         *([
+            # Used by theme-rules.scss.
+            f"$section-number-color: {c['section-number']};",
+        ] if "section-number" in c else []),
+        *([
             # Bootstrap darkens links on hover by mixing in black; on the
             # dark page, lighten them toward the text color instead.
             "$link-hover-color: mix($body-color, $link-color, 25%);",
         ] if mode == "dark" else []),
         "",
     ])
-
-
-def mix(color, other, weight):
-    """Sass mix(): weight is the share of color, from 0 to 1."""
-    a = [int(color[i:i + 2], 16) for i in (1, 3, 5)]
-    b = [int(other[i:i + 2], 16) for i in (1, 3, 5)]
-    return "#" + "".join(
-        f"{round(x * weight + y * (1 - weight)):02x}" for x, y in zip(a, b)
-    )
 
 
 HEADINGS = "h1, h2, h3, h4, h5, h6"
@@ -60,12 +58,15 @@ NUMBERS = ", ".join(
 
 
 def epub_colors(mode):
-    """Link and heading colors of one mode. A color equal to the text color
+    """Link, heading and section-number colors of one mode. A heading or
+    section-number color equal to the text color
     is left out, so that it follows the reading app's text color."""
     c = brand_colors(mode)
     rules = [f"a,\na:visited {{\n  color: {c['link']};\n}}"]
     if c["headings"] != c["foreground"]:
         rules.append(f"{HEADINGS} {{\n  color: {c['headings']};\n}}")
+    if c.get("section-number", c["foreground"]) != c["foreground"]:
+        rules.append(f"{NUMBERS} {{\n  color: {c['section-number']};\n}}")
     return rules
 
 
@@ -84,12 +85,6 @@ def epub_css():
         dark,
         "}",
         "",
-        *([
-            f"{NUMBERS} {{",
-            f"  color: {c['section-number']};",
-            "}",
-            "",
-        ] if "section-number" in c else []),
         "/* As in theme-rules.scss, for the light theme. */",
         ".exercise-recommended {",
         "  display: inline-block;",
@@ -105,6 +100,22 @@ def epub_css():
     ])
 
 
+def pdf_tex():
+    """LaTeX colors brand-NAME for every color of the light theme: palette
+    names (brand-color-1, …), brand-foreground, brand-background, brand-link,
+    brand-headings, brand-section-number. Missing ones that pdf-header.tex or
+    _quarto.yml use fall back to the text color."""
+    c = brand_colors("light")
+    lines = [f"% {HEADER}"]
+    for name, value in c.items():
+        if isinstance(value, str) and len(value) == 7 and value.startswith("#"):
+            lines.append(f"\\definecolor{{brand-{name}}}{{HTML}}{{{value[1:].upper()}}}")
+    for name in ("link", "recommended-badge", "section-number"):
+        if name not in c:
+            lines.append(f"\\colorlet{{brand-{name}}}{{brand-foreground}}")
+    return "\n".join(lines) + "\n"
+
+
 def write(name, text):
     path = HERE / name
     if not path.exists() or path.read_text() != text:
@@ -115,3 +126,4 @@ if __name__ == "__main__":
     write("_brand-light.scss", theme_scss("light"))
     write("_brand-dark.scss", theme_scss("dark"))
     write("_brand-epub.css", epub_css())
+    write("_brand-pdf.tex", pdf_tex())

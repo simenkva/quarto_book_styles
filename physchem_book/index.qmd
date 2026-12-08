@@ -27,7 +27,7 @@ This book uses the **physchem_book** style, the layout of *Lecture Notes in Phys
 
 : Typefaces of the style. All are licensed under the SIL Open Font License 1.1. {#tbl-fonts tbl-colwidths="[10,17,15,58]"}
 
-All headings use the medium weight (500). Their color is `typography.headings.color` in `_brand.yml`, set separately for the light and dark themes, and chapter and section numbers in headings take the palette entry `section-number`. The regular and bold weights of Roboto Condensed are bundled for use in custom elements.
+All headings use the medium weight (500). Their color is `typography.headings.color` in `_brand.yml`, given for the light theme and flipped in the dark theme when it is the text color. Chapter and section numbers in headings are the heading color mixed with a percentage of the page color, `section-number-mix` in `_brand.yml`. The regular and bold weights of Roboto Condensed are bundled for use in custom elements.
 
 Body text is set at 1rem with a line height of 1.6. Both sizes are set in `_brand.yml`, which also declares the font files.
 

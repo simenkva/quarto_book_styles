@@ -1,5 +1,5 @@
 % LaTeX preamble of the PDF edition. Colors named brand-… are defined from
-% _brand.yml by pdf-styles.lua.
+% _brand.yml in the generated _brand-pdf.tex (make_brand_styles.py).
 
 % Headings in Roboto Condensed Medium, as in the HTML edition (weight 500).
 \newfontfamily\headingfont{RobotoCondensed}[
@@ -10,9 +10,10 @@
 ]
 \setkomafont{disposition}{\headingfont\color{brand-headings}}
 
-% Chapter and section numbers in brand-section-number (section-number in
-% _brand.yml). These are KOMA-Script's definitions with the number colored;
-% the table of contents is not affected.
+% Chapter and section numbers in brand-section-number (the heading color mixed
+% with section-number-mix percent of the page color, see _brand.yml). These
+% are KOMA-Script's definitions with the number colored; the table of contents
+% is not affected.
 \renewcommand*{\chapterformat}{\mbox{\chapappifchapterprefix{\nobreakspace}%
   \textcolor{brand-section-number}{\thechapter\autodot}\IfUsePrefixLine{}{\enskip}}}
 \renewcommand*{\sectionformat}{\textcolor{brand-section-number}{\thesection\autodot}\enskip}

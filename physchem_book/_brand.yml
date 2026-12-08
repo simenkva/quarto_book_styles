@@ -30,10 +30,6 @@ color:
     # background and text are mixed from it and the page and text colors.
     recommended-badge: color-3
 
-    # Color of chapter and section numbers in headings, in all editions. The
-    # table of contents and sidebar keep their own colors.
-    section-number: thunder
-
   # Page and text colors of the light theme (Flatly) and the dark theme
   # (Darkly). The text colors are the backgrounds flipped. The themes would
   # override these, so make_brand_styles.py passes them on before each render.
@@ -87,14 +83,15 @@ typography:
     family: STIX Two Text
     size: 1rem
     line-height: 1.6
-  # Headings. The color has a light value (light HTML theme, PDF, EPUB) and a
-  # dark value (dark HTML theme), and is passed on by make_brand_styles.py.
+  # Headings. The color is given for the light theme (and PDF and EPUB). In
+  # the dark theme the text and page colors flip: a heading color equal to the
+  # light text color becomes the dark text color, and the same for the page
+  # color. Any other color stays. (light: and dark: values also work.) Chapter
+  # and section numbers in headings are mixed from it, see defaults below.
   headings:
     family: Roboto Condensed
     weight: 500
-    color:
-      light: thunder
-      dark: white
+    color: thunder
   # Links and cross-references. The light value is used by the light HTML
   # theme, the PDF and the EPUB; the dark value by the dark HTML theme.
   # Flatly and Darkly set their own link colors, so make_brand_styles.py
@@ -104,4 +101,12 @@ typography:
       light: thunder
       dark: white
 
-
+defaults:
+  bootstrap:
+    defaults:
+      # Chapter and section numbers in headings: the heading color mixed with
+      # this percentage of the page color, in each theme and edition (0 = the
+      # heading color). The table of contents and sidebar keep their own
+      # colors. Read by brand_colors.py; Quarto also passes it to the HTML
+      # themes as $section-number-mix, which nothing uses.
+      section-number-mix: 40
