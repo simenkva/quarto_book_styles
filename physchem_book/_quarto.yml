@@ -1,6 +1,9 @@
 project:
   type: book
   output-dir: _book
+  # Writes _brand-light.scss, _brand-dark.scss and _brand-epub.css from
+  # _brand.yml (see the script for why).
+  pre-render: make_brand_styles.py
   resources:
     # Web fonts and licenses; the .otf/.ttf copies are only for the PDF.
     - fonts/*.woff2
@@ -23,8 +26,8 @@ format:
   html:
     lightbox: true
     theme:
-      light: flatly
-      dark: [darkly, dark.scss]
+      light: [flatly, _brand-light.scss, theme-rules.scss]
+      dark: [darkly, _brand-dark.scss, dark.scss, theme-rules.scss]
     html-math-method:
       method: mathjax
       url: "https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml-nofont.js"
@@ -62,11 +65,18 @@ format:
       - Path=fonts/
       - Extension=.otf
     include-in-header: pdf-header.tex
+    # Link colors are defined from _brand.yml by pdf-styles.lua. Table of
+    # contents entries stay in the text color, as in the HTML sidebar.
+    linkcolor: brand-link
+    citecolor: brand-link
+    urlcolor: brand-link
+    filecolor: brand-link
+    toccolor: brand-foreground
 
   epub:
     toc: true
     toc-depth: 3
-    css: epub_styles.css
+    css: [epub_styles.css, _brand-epub.css]
     epub-fonts:
       - fonts/RobotoCondensed-Regular.woff2
       - fonts/RobotoCondensed-Medium.woff2

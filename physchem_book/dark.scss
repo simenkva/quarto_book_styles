@@ -1,14 +1,6 @@
-/*-- scss:defaults --*/
-
-// Page and text colors of the dark theme.
-//
-// Darkly sets its own $body-bg and $body-color before Quarto reads
-// _brand.yml, so color.background.dark and color.foreground.dark there do not
-// reach the dark theme. The palette variables ($brand-thunder and so on) are
-// not defined yet at this point either, so the values are repeated here.
-// Keep them in step with _brand.yml: thunder and white.
-$body-bg: #2c2029; // thunder
-$body-color: #ffffff; // white
+// Dark-theme rules. The dark page, text and link colors come from
+// _brand.yml through the generated _brand-dark.scss (see
+// make_brand_styles.py); everything here is computed from them.
 
 /*-- scss:rules --*/
 
@@ -16,7 +8,7 @@ $body-color: #ffffff; // white
 //
 // Quarto's dark theme never sets data-bs-theme="dark", so Bootstrap's own
 // dark-mode values are never used and the light-mode ones apply: pale
-// "subtle" backgrounds (as in the Recommended badge), light borders and black
+// "subtle" backgrounds, light borders and black
 // emphasis text. Recompute them with Bootstrap's dark-mode recipe, but mix
 // toward the page background ($body-bg) instead of black and toward the text
 // color ($body-color) instead of white.

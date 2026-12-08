@@ -1,3 +1,7 @@
 /.quarto/
 **/*.quarto_ipynb
 __pycache__/
+# Generated from _brand.yml before each render (make_brand_styles.py).
+_brand-light.scss
+_brand-dark.scss
+_brand-epub.css

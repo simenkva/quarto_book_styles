@@ -2,7 +2,8 @@
 -- post-render, when shortcodes in style attributes have been resolved.
 --
 -- * Defines the _brand.yml palette as LaTeX colors: brand-color-1, … and
---   brand-foreground, brand-background.
+--   brand-foreground, brand-background, brand-recommended-badge, and
+--   brand-link (typography.link).
 -- * [Recommended]{.exercise-recommended} becomes \recommendedbadge (pdf-header.tex).
 -- * [ ]{.swatch style="background-color: #…"} becomes a color swatch.
 -- * Spans with an inline font-family, font-weight, font-style or font-size,
@@ -29,6 +30,17 @@ local function brandColorDefinitions()
   end
   define("brand-foreground", "foreground")
   define("brand-background", "background")
+  if not define("brand-recommended-badge", "recommended-badge") then
+    table.insert(lines, "\\colorlet{brand-recommended-badge}{brand-foreground}")
+  end
+  -- The link color is a palette name under typography.link.color.
+  local ok, link = pcall(quarto.brand.get_typography, "light", "link")
+  if ok and type(link) == "table" and link.color then
+    local hex = tostring(link.color):match("^#(%x%x%x%x%x%x)$")
+    if hex then
+      table.insert(lines, string.format("\\definecolor{brand-link}{HTML}{%s}", hex:upper()))
+    end
+  end
   return table.concat(lines, "\n")
 end
 

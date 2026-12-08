@@ -6,6 +6,7 @@
     c["color-1"]      # "#3eaf3e"
     c["background"]   # page color of the dark theme
     c["foreground"]   # text color of the dark theme
+    c["link"]         # link color (typography.link.color)
 
 The colors are read from _brand.yml in the folder of this file, the same
 source Quarto builds the stylesheets from. (Quarto also passes the brand to
@@ -30,7 +31,8 @@ def brand_colors(mode="light"):
     taken for the requested mode.
     """
     with open(BRAND_FILE) as f:
-        color = yaml.safe_load(f).get("color", {})
+        brand = yaml.safe_load(f)
+    color = brand.get("color", {})
     palette = color.get("palette", {})
 
     def resolve(name):
@@ -48,4 +50,11 @@ def brand_colors(mode="light"):
             value = value.get(mode)
         if value:
             colors[key] = resolve(value)
+
+    link = (brand.get("typography") or {}).get("link") or {}
+    link_color = link.get("color") if isinstance(link, dict) else None
+    if isinstance(link_color, dict):
+        link_color = link_color.get(mode)
+    if link_color:
+        colors["link"] = resolve(link_color)
     return colors

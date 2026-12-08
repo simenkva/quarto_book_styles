@@ -15,14 +15,17 @@
 \usepackage{fvextra}
 \fvset{fontsize=\small, breaklines=true, breakanywhere=true}
 
-% "Recommended" badge, as in the HTML edition.
+% "Recommended" badge, as in the HTML edition: background 50% and text 30%
+% of brand-recommended-badge (from _brand.yml), the border in the text color.
 \makeatletter
 \@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
 \makeatother
 \DeclareRobustCommand{\recommendedbadge}[1]{%
   \tcbox[on line, boxsep=0pt, left=0.35em, right=0.35em, top=0.15em,
-    bottom=0.15em, arc=0.45em, boxrule=0.4pt, colframe=brand-color-1!80!black,
-    colback=brand-color-1!15!white, colupper=brand-color-1!50!black]{%
+    bottom=0.15em, arc=0.45em, boxrule=0.4pt,
+    colback=brand-recommended-badge!50!brand-background,
+    colupper=brand-recommended-badge!30!brand-foreground,
+    colframe=brand-recommended-badge!30!brand-foreground]{%
     \sffamily\bfseries\footnotesize #1}}
 
 % recommended-exercises.lua sets this flag just before a recommended

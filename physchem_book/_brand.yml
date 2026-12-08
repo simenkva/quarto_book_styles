@@ -26,15 +26,20 @@ color:
     color-8: white-ice
     color-9: thunder
 
+    # Color of the "Recommended" exercise badge, in all editions. The badge's
+    # background and text are mixed from it and the page and text colors.
+    recommended-badge: color-3
+
   # Page and text colors of the light theme (Flatly) and the dark theme
-  # (Darkly). The text colors are the backgrounds flipped. Darkly overrides
-  # the dark values, so dark.scss repeats them: change both together.
+  # (Darkly). The text colors are the backgrounds flipped. The themes would
+  # override these, so make_brand_styles.py passes them on before each render.
   background:
     light: white
     dark: thunder
   foreground:
     light: thunder
     dark: white
+
 
 typography:
   fonts:
@@ -81,5 +86,13 @@ typography:
   headings:
     family: Roboto Condensed
     weight: 500
+  # Links and cross-references. The light value is used by the light HTML
+  # theme, the PDF and the EPUB; the dark value by the dark HTML theme.
+  # Flatly and Darkly set their own link colors, so make_brand_styles.py
+  # passes these on to the themes.
+  link:
+    color:
+      light: thunder
+      dark: white
 
 

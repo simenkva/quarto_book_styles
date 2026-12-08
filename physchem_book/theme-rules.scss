@@ -1,0 +1,20 @@
+// Rules shared by both HTML themes (listed last for light and dark in
+// _quarto.yml). Colors are computed from each theme's own page and text
+// colors, so one formula serves both.
+
+/*-- scss:rules --*/
+
+// "Recommended" badge, colored by the palette entry recommended-badge in
+// _brand.yml. A light page needs more of the badge color to show it, a dark
+// page less to keep the text readable.
+$badge-color: if(
+  global-variable-exists(brand-recommended-badge),
+  $brand-recommended-badge,
+  $success
+);
+$badge-bg-weight: if(lightness($body-bg) > 50%, 50%, 30%);
+
+.exercise-recommended {
+  background-color: mix($badge-color, $body-bg, $badge-bg-weight);
+  color: mix($badge-color, $body-color, 30%);
+}

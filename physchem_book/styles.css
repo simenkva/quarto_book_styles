@@ -51,14 +51,13 @@ img.figure-img {
   margin-left: auto;
 }
 
-/* Recommended badges in exercise titles and inline examples. */
+/* Recommended badges in exercise titles and inline examples. The colors are
+   set in theme-rules.scss, from recommended-badge in _brand.yml. */
 .exercise-recommended {
   display: inline-block;
   padding: 0.15em 0.5em;
   border: 1px solid currentColor;
   border-radius: 0.45em;
-  background-color: var(--bs-success-bg-subtle, #d1e7dd);
-  color: var(--bs-success-text-emphasis, #0f5132);
   font-size: 0.75em;
   font-style: normal;
   font-weight: 600;
