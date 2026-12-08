@@ -1,0 +1,46 @@
+% LaTeX preamble of the PDF edition. Colors named brand-… are defined from
+% _brand.yml by pdf-styles.lua.
+
+% Headings in Roboto Condensed Medium, as in the HTML edition (weight 500).
+\newfontfamily\headingfont{RobotoCondensed}[
+  Path=fonts/,
+  Extension=.ttf,
+  UprightFont=*-Medium,
+  BoldFont=*-Bold
+]
+\setkomafont{disposition}{\headingfont}
+
+% Code: slightly smaller, and long lines wrap instead of running into the
+% margin.
+\usepackage{fvextra}
+\fvset{fontsize=\small, breaklines=true, breakanywhere=true}
+
+% "Recommended" badge, as in the HTML edition.
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\makeatother
+\DeclareRobustCommand{\recommendedbadge}[1]{%
+  \tcbox[on line, boxsep=0pt, left=0.35em, right=0.35em, top=0.15em,
+    bottom=0.15em, arc=0.45em, boxrule=0.4pt, colframe=brand-color-1!80!black,
+    colback=brand-color-1!15!white, colupper=brand-color-1!50!black]{%
+    \sffamily\bfseries\footnotesize #1}}
+
+% recommended-exercises.lua sets this flag just before a recommended
+% exercise. The exercise heading then shows the badge after its number: this
+% is amsthm's \thmhead (name, number, note) with the badge added. Quarto loads
+% amsthm after this file, hence \AtBeginDocument.
+\newif\ifrecommendedexercise
+\makeatletter
+\AtBeginDocument{%
+  \def\thmhead#1#2#3{%
+    \thmname{#1}\thmnumber{\@ifnotempty{#1}{ }\@upn{#2}}%
+    \ifrecommendedexercise
+      \ \recommendedbadge{Recommended}%
+      \global\recommendedexercisefalse
+    \fi
+    \thmnote{ {\the\thm@notefont(#3)}}}}
+\makeatother
+
+% Color swatch: \swatch{3EAF3E}.
+\newcommand{\swatch}[1]{%
+  \textcolor[HTML]{#1}{\rule[-0.15em]{1.4em}{1em}}}

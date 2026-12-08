@@ -2,13 +2,15 @@ project:
   type: book
   output-dir: _book
   resources:
-    - fonts/**
+    # Web fonts and licenses; the .otf/.ttf copies are only for the PDF.
+    - fonts/*.woff2
+    - fonts/LICENSE-*.txt
 
 book:
   title: "Book Title"
   author: "Author Name"
   date: last-modified
-  downloads: [epub]
+  downloads: [pdf, epub]
   chapters:
     - index.qmd
     - chapter.qmd
@@ -33,6 +35,33 @@ format:
       - styles.css
       - math_spacing.css
     toc-depth: 3
+
+  pdf:
+    documentclass: scrreprt
+    pdf-engine: lualatex
+    papersize: a4
+    fontsize: 11pt
+    toc-depth: 3
+    # LaTeX reads the OpenType copies of the fonts in fonts/ (not .woff2).
+    mainfont: STIXTwoText
+    mainfontoptions:
+      - Path=fonts/
+      - Extension=.otf
+      - UprightFont=*-Regular
+      - ItalicFont=*-Italic
+      - BoldFont=*-Bold
+      - BoldItalicFont=*-BoldItalic
+    sansfont: RobotoCondensed
+    sansfontoptions:
+      - Path=fonts/
+      - Extension=.ttf
+      - UprightFont=*-Regular
+      - BoldFont=*-Bold
+    mathfont: STIXTwoMath-Regular
+    mathfontoptions:
+      - Path=fonts/
+      - Extension=.otf
+    include-in-header: pdf-header.tex
 
   epub:
     toc: true
@@ -87,5 +116,9 @@ custom-callout:
 
 filters:
   - custom-callout
+  - at: pre-ast
+    path: recommended-exercises.lua
   - at: post-render
     path: recommended-exercises.lua
+  - at: post-render
+    path: pdf-styles.lua

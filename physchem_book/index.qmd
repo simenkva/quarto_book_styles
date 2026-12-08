@@ -4,13 +4,13 @@ This book uses the **physchem_book** style, the layout of *Lecture Notes in Phys
 
 ## The style in brief
 
-- **Two editions.** The HTML edition has a light theme (Bootswatch Flatly) and a dark theme (Darkly), with a toggle in the sidebar. An EPUB edition is built alongside it and linked as a download.
+- **Three editions.** The HTML edition has a light theme (Bootswatch Flatly) and a dark theme (Darkly), with a toggle in the sidebar. A PDF edition (LaTeX) and an EPUB edition are built alongside it and linked as downloads.
 - **Serif text, condensed sans headings.** Body text is set in STIX Two Text and headings in Roboto Condensed, which keeps headings compact and distinct from the text.
 - **Math that matches the text.** MathJax 4 typesets equations in STIX Two, the math companion of the body font.
 - **Callouts for teaching.** Four custom callouts, each with its own color and icon, sit alongside the standard Quarto callouts.
 - **Recommended exercises.** Exercises marked `.recommended` get a [Recommended]{.exercise-recommended} badge in their title.
 - **Dark mode for figures.** In the dark theme, SVG images and callout icons are inverted automatically. Add the class `.dark-invert` to a block to invert any other image, SVG or canvas inside it.
-- **Local fonts.** All fonts ship with the book in `fonts/`. The HTML edition loads only MathJax from a CDN.
+- **Local fonts.** All fonts ship with the book in `fonts/`: `.woff2` files for HTML and EPUB, OpenType copies for the PDF. The HTML edition loads only MathJax from a CDN.
 
 ## Typefaces
 
@@ -31,7 +31,7 @@ All headings use the medium weight (500). The regular and bold weights of Roboto
 
 Body text is set at 1rem with a line height of 1.6. Both sizes are set in `_brand.yml`, which also declares the font files.
 
-In the HTML edition, MathJax draws equations with its own copy of STIX Two (the `mathjax-stix2` font). The bundled `STIXTwoMath-Regular.woff2` is used by the EPUB edition, whose readers render math as MathML. If a reader lacks the bundled fonts, the EPUB falls back to Georgia for text, Arial Narrow for headings and Latin Modern Math or Cambria Math for equations.
+In the HTML edition, MathJax draws equations with its own copy of STIX Two (the `mathjax-stix2` font). The bundled `STIXTwoMath-Regular.woff2` is used by the EPUB edition, whose readers render math as MathML. The PDF edition uses the same three typefaces, with STIX Two Math for equations. If an EPUB reader lacks the bundled fonts, the EPUB falls back to Georgia for text, Arial Narrow for headings and Latin Modern Math or Cambria Math for equations.
 
 ## Colors
 
@@ -67,7 +67,7 @@ The page and text colors are set in `_brand.yml` as `color.background` and `colo
 | `:::learning-goals` | Learning Goals | []{.swatch style="background-color: {{< brand color color-3 >}};"} `color-3` | Goals at the start of a chapter |
 | `:::preparations` | Preparations | []{.swatch style="background-color: {{< brand color color-3 >}};"} `color-3` | What to read or review first |
 
-: Custom callouts. Colors and icons are set under `custom-callout` in `_quarto.yml`. {#tbl-callouts}
+: Custom callouts. Colors and icons are set under `custom-callout` in `_quarto.yml`. {#tbl-callouts tbl-colwidths="[34,20,16,30]"}
 
 ## Layout
 

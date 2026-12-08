@@ -4,7 +4,8 @@ This folder is a Quarto book template: the layout, fonts and colors of *Lecture 
 
 ## Build and check
 
-- Quarto 1.9 or newer. `quarto render` builds HTML and EPUB into `_book/`; `quarto preview` serves a live preview.
+- Quarto 1.9 or newer. `quarto render` builds HTML, PDF and EPUB into `_book/`; `quarto preview` serves a live preview. `quarto render --to pdf` builds only the PDF; add `-M keep-tex:true` to keep the `.tex` in the book folder for inspection, and delete it afterwards.
+- The PDF needs a TeX distribution with LuaLaTeX (TeX Live or TinyTeX).
 - A change is done when `quarto render` prints no warnings (`WARN`, `(W)`) and you have looked at the result. CSS and color changes need a look at both the light and the dark theme.
 - Python chunks run in the conda Python that `quarto check jupyter` reports, with matplotlib, NumPy and PyYAML.
 - `execute: freeze: auto`: a project-wide `quarto render` reuses stored outputs in `_freeze/` unless the chapter's source changed. Editing `_brand.yml` or `brand_colors.py` does not count. Run `quarto render <chapter>.qmd` to re-execute that chapter.
@@ -21,6 +22,7 @@ This folder is a Quarto book template: the layout, fonts and colors of *Lecture 
   |---|---|
   | `_quarto.yml`, callout colors | `color: color-1` (resolved by the vendored extension, see below) |
   | CSS, HTML only | `var(--brand-color-1)`; these variables do not exist in the EPUB |
+  | LaTeX (`pdf-header.tex`, raw LaTeX) | `brand-color-1`, `brand-foreground`, `brand-background`, defined by `pdf-styles.lua` |
   | Pages, including inside `style` attributes | `{{< brand color color-1 >}}`; write `{{{< brand color color-1 >}}}` to show the shortcode literally |
   | Python figures | `brand_colors(mode)["color-1"]` from `brand_colors.py` |
 
@@ -41,9 +43,21 @@ The HTML edition has a light theme (Flatly) and a dark theme (Darkly plus `dark.
 The EPUB has no Bootstrap, no brand CSS variables and no MathJax. `epub_styles.css` is its whole stylesheet.
 
 - Anything visible that you add to `styles.css` probably needs an EPUB counterpart in `epub_styles.css`.
-- A new font weight must go in three places: `_brand.yml`, the `@font-face` rules in `epub_styles.css`, and `epub-fonts` in `_quarto.yml`.
+- A new font weight must go in four places: `_brand.yml`, the `@font-face` rules in `epub_styles.css`, `epub-fonts` in `_quarto.yml`, and an `.otf`/`.ttf` copy in `fonts/` for the PDF (see PDF below).
 - Dark mode in the EPUB follows the reader's `prefers-color-scheme`, as far as the reading app passes it on.
 - Math is rendered as MathML in the bundled STIX Two Math.
+
+## PDF
+
+The PDF is built with LuaLaTeX and KOMA-Script (`scrreprt`), A4, 11 pt. Text, headings and math use the same typefaces as HTML.
+
+- LaTeX cannot read `.woff2`. `fonts/` has lossless OpenType copies (`.otf` for STIX, `.ttf` for Roboto Condensed), loaded by file name in the `pdf` format of `_quarto.yml` and in `pdf-header.tex`. To make a copy: `fontTools.ttLib.TTFont(path)`, set `font.flavor = None`, save. Only the `.woff2` files and licenses are copied to the website (`project.resources`).
+- Inline `style` attributes do nothing in LaTeX. `pdf-styles.lua` (at `post-render`, after shortcodes are resolved) translates the ones the book uses: font specimens, `.swatch` spans and `.exercise-recommended` spans. A new kind of inline styling needs a case there.
+- Recommended exercises: at `post-render`, exercises are raw LaTeX and their classes are gone. So `recommended-exercises.lua` also runs at `pre-ast`, where it puts `\recommendedexercisetrue` before the exercise. `pdf-header.tex` redefines amsthm's `\thmhead` to print the badge after the number. (amsthm resets `\thmnumber` for every theorem, so patching that does not work.)
+- Custom callouts: Quarto's LaTeX callouts take color and icon from its internal table `callout_attrs`, and give unknown types gray and an info icon. The extension registers each custom type there, reaching the module through `package.loaded["modules/callouts"]` (filters cannot see `_quarto`). The icon is a LaTeX command that places the PNG; a callout can set `pdf: icon:` to use another image. If a Quarto update moves that module, PDF callouts turn gray but the build still works.
+- Figures drawn for both themes appear in their light version. Matplotlib figures should set `"pdf.fonttype": 42` so their fonts embed as TrueType, not Type 3.
+- Margin notes put the PDF in a narrow-text layout with a wide margin, which Quarto sets up automatically.
+- Check the result: `pdffonts _book/*.pdf` lists embedded fonts (expect STIX Two Text and Math, Roboto Condensed, and no Type 3). `pdftoppm -r 70 -png` renders pages to images.
 
 ## Python figures
 
@@ -59,16 +73,16 @@ Every figure made in Python is drawn twice, once per theme. The callout "Coding 
 
 ## Callouts and exercises
 
-- Custom callouts (`:::fact`, `:::visualization`, `:::learning-goals`, `:::preparations`) are defined under `custom-callout` in `_quarto.yml`: title, palette color, PNG icon for HTML and EPUB. A new callout needs an entry there and an icon in `icons/`. Keep the SVG source next to the PNG.
-- `_extensions/simenkva/custom-callout/` is vendored with one local change: `resolveColor` in `customcallout.lua` turns palette names into colors. Updating the extension from upstream drops that change unless upstream has it, and callout colors then stop working.
-- Exercises use `:::{#exr-name}`. Add `.recommended` to get the badge, which `recommended-exercises.lua` inserts after rendering, in HTML only.
+- Custom callouts (`:::fact`, `:::visualization`, `:::learning-goals`, `:::preparations`) are defined under `custom-callout` in `_quarto.yml`: title, palette color, PNG icon for HTML, EPUB and PDF. A new callout needs an entry there and an icon in `icons/`. Keep the SVG source next to the PNG.
+- `_extensions/simenkva/custom-callout/` is vendored with two local changes in `customcallout.lua`: `resolveColor` turns palette names into colors, and `generatePdfStyles` registers custom callouts with Quarto's LaTeX callouts (colors and icons). Updating the extension from upstream drops these changes unless upstream has them.
+- Exercises use `:::{#exr-name}`. Add `.recommended` to get the badge, which `recommended-exercises.lua` adds in HTML and PDF (see PDF above); the EPUB has no badge.
 
 ## Math and figures in HTML
 
 - MathJax 4 is loaded from jsDelivr with the STIX Two font (`mathjax-config.html`). It is the only resource not bundled with the book.
 - `lightbox-math.html` puts the typeset caption into the lightbox, because Quarto passes captions to it as plain text.
 - Figures are limited to the text column width (`img.figure-img` in `styles.css`).
-- `math_spacing.css` targets MathML display math, which neither edition currently uses (HTML uses MathJax CHTML; the EPUB does not load this file).
+- `math_spacing.css` targets MathML display math, which no edition currently uses (HTML uses MathJax CHTML; the EPUB does not load this file).
 
 ## Verifying visual changes
 

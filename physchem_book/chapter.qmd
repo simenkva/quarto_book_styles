@@ -70,6 +70,9 @@ def sample_figure(mode):
         "font.family": "STIXGeneral",
         "mathtext.fontset": "stix",
         "font.size": 11,
+        # Embed fonts as TrueType, not Type 3, when the PDF edition draws
+        # the figure as PDF.
+        "pdf.fonttype": 42,
     }
     with plt.rc_context(style):
         fig, axs = plt.subplots(2, 2, figsize=(8, 6), layout="constrained")

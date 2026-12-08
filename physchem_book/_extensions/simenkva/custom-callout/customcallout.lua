@@ -10,6 +10,7 @@
 ---@field html_icon_png string|nil Path to a PNG icon for HTML outputs
 ---@field html_icon_svg string|nil Path to an SVG icon for HTML outputs
 ---@field epub_icon_png string|nil Path to a PNG icon for EPUB outputs
+---@field pdf_icon string|nil Path to an image icon for PDF (LaTeX) outputs
 ---@field color string|nil The color of the callout
 ---@field background_color string|nil The background color of the callout
 
@@ -440,7 +441,17 @@ end
 ---@return string latex The LaTeX color definitions
 local function generatePdfStyles()
   local latex = ""
+  -- Quarto's LaTeX callouts look up colors and icons by type in the
+  -- callout_attrs table of its internal callouts module; types it does not
+  -- know get the gray default and an info icon. Filters cannot see _quarto,
+  -- but the module is in Lua's module cache. If a Quarto version moves it,
+  -- custom callouts fall back to the gray default instead of failing.
+  local calloutsModule = package.loaded["modules/callouts"]
+  local calloutAttrs = type(calloutsModule) == "table" and
+    type(calloutsModule.callout_attrs) == "table" and
+    calloutsModule.callout_attrs or nil
   for type, callout in pairs(customCallouts) do
+    local attrs = nil
     if callout.color then
       local hex = colorToHex(pandoc.utils.stringify(callout.color))
       if hex then
@@ -450,7 +461,34 @@ local function generatePdfStyles()
         latex = latex .. string.format(
           "\\definecolor{quarto-callout-%s-color-frame}{HTML}{%s}\n", type, hex
         )
+        attrs = {
+          latex_color = string.format("quarto-callout-%s-color", type),
+          latex_frame_color = string.format("quarto-callout-%s-color-frame", type),
+          fa_icon = "faInfo",
+        }
       end
+    end
+
+    -- An image icon becomes a LaTeX command, which Quarto places where it
+    -- would put a Font Awesome icon. Command names may only contain letters.
+    local iconPath = metaValueToString(firstNonNil(
+      callout.pdf_icon, callout.html_icon_png, callout.epub_icon_png
+    ))
+    if iconPath ~= nil and resolveIconPath(iconPath) ~= nil then
+      local command = "customcallouticon" .. type:gsub("[^%a]", "")
+      latex = latex .. string.format(
+        "\\newcommand{\\%s}{\\raisebox{-0.2em}{\\includegraphics[height=1.1em]{%s}}}\n",
+        command, iconPath
+      )
+      attrs = attrs or {
+        latex_color = "quarto-callout-color",
+        latex_frame_color = "quarto-callout-color-frame",
+      }
+      attrs.fa_icon = command
+    end
+
+    if attrs ~= nil and calloutAttrs ~= nil then
+      calloutAttrs[type] = attrs
     end
   end
   return latex
@@ -516,6 +554,11 @@ local function parseCustomCallouts(meta)
         epubIconPng = epubIcon
       end
 
+      local pdfIcon = firstNonNil(
+        metaLookupPath(v, { "pdf", "icon" }),
+        v["pdf-icon"]
+      )
+
       customCallouts[k] = {
         type = tostring(k),
         title = v.title or k:gsub("^%l", string.upper),
@@ -526,6 +569,7 @@ local function parseCustomCallouts(meta)
         html_icon_png = htmlIconPng,
         html_icon_svg = htmlIconSvg,
         epub_icon_png = epubIconPng,
+        pdf_icon = pdfIcon,
         color = resolveColor(v.color),
         background_color = resolveColor(v['background-color'])
       }

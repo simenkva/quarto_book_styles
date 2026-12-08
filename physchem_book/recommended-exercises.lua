@@ -1,5 +1,18 @@
--- Run after Quarto has numbered exercises and assembled their title spans.
+-- "Recommended" badge for exercises marked :::{#exr-… .recommended}.
+--
+-- Registered twice in _quarto.yml; each part only matches at its own stage.
+-- * pre-ast, PDF: while the exercise is still a plain div, put
+--   \recommendedexercisetrue before it; pdf-header.tex then adds the badge
+--   after the exercise number.
+-- * post-render, HTML: after Quarto has numbered the exercise and assembled
+--   its title, insert the badge span into the title.
 function Div(el)
+  if quarto.doc.is_format("latex")
+      and el.identifier:match("^exr%-")
+      and el.classes:includes("recommended") then
+    return { pandoc.RawBlock("latex", "\\recommendedexercisetrue"), el }
+  end
+
   if not quarto.doc.is_format("html")
       or not el.classes:includes("exercise")
       or not el.classes:includes("recommended") then
