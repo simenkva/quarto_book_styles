@@ -8,7 +8,16 @@
   UprightFont=*-Medium,
   BoldFont=*-Bold
 ]
-\setkomafont{disposition}{\headingfont}
+\setkomafont{disposition}{\headingfont\color{brand-headings}}
+
+% Chapter and section numbers in brand-section-number (section-number in
+% _brand.yml). These are KOMA-Script's definitions with the number colored;
+% the table of contents is not affected.
+\renewcommand*{\chapterformat}{\mbox{\chapappifchapterprefix{\nobreakspace}%
+  \textcolor{brand-section-number}{\thechapter\autodot}\IfUsePrefixLine{}{\enskip}}}
+\renewcommand*{\sectionformat}{\textcolor{brand-section-number}{\thesection\autodot}\enskip}
+\renewcommand*{\subsectionformat}{\textcolor{brand-section-number}{\thesubsection\autodot}\enskip}
+\renewcommand*{\subsubsectionformat}{\textcolor{brand-section-number}{\thesubsubsection\autodot}\enskip}
 
 % Code: slightly smaller, and long lines wrap instead of running into the
 % margin.

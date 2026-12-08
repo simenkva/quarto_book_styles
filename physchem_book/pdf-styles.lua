@@ -2,8 +2,9 @@
 -- post-render, when shortcodes in style attributes have been resolved.
 --
 -- * Defines the _brand.yml palette as LaTeX colors: brand-color-1, … and
---   brand-foreground, brand-background, brand-recommended-badge, and
---   brand-link (typography.link).
+--   brand-foreground, brand-background, brand-recommended-badge,
+--   brand-section-number, brand-link (typography.link) and brand-headings
+--   (typography.headings).  Missing ones fall back to brand-foreground.
 -- * [Recommended]{.exercise-recommended} becomes \recommendedbadge (pdf-header.tex).
 -- * [ ]{.swatch style="background-color: #…"} becomes a color swatch.
 -- * Spans with an inline font-family, font-weight, font-style or font-size,
@@ -30,15 +31,24 @@ local function brandColorDefinitions()
   end
   define("brand-foreground", "foreground")
   define("brand-background", "background")
-  if not define("brand-recommended-badge", "recommended-badge") then
-    table.insert(lines, "\\colorlet{brand-recommended-badge}{brand-foreground}")
+  local function fallback(latexName)
+    table.insert(lines, string.format("\\colorlet{%s}{brand-foreground}", latexName))
   end
-  -- The link color is a palette name under typography.link.color.
-  local ok, link = pcall(quarto.brand.get_typography, "light", "link")
-  if ok and type(link) == "table" and link.color then
-    local hex = tostring(link.color):match("^#(%x%x%x%x%x%x)$")
+  if not define("brand-recommended-badge", "recommended-badge") then
+    fallback("brand-recommended-badge")
+  end
+  if not define("brand-section-number", "section-number") then
+    fallback("brand-section-number")
+  end
+  -- Typography colors, e.g. typography.link.color.
+  for latexName, element in pairs({ ["brand-link"] = "link", ["brand-headings"] = "headings" }) do
+    local ok, settings = pcall(quarto.brand.get_typography, "light", element)
+    local hex = ok and type(settings) == "table" and settings.color and
+      tostring(settings.color):match("^#(%x%x%x%x%x%x)$")
     if hex then
-      table.insert(lines, string.format("\\definecolor{brand-link}{HTML}{%s}", hex:upper()))
+      table.insert(lines, string.format("\\definecolor{%s}{HTML}{%s}", latexName, hex:upper()))
+    else
+      fallback(latexName)
     end
   end
   return table.concat(lines, "\n")

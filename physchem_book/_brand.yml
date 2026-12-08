@@ -30,6 +30,10 @@ color:
     # background and text are mixed from it and the page and text colors.
     recommended-badge: color-3
 
+    # Color of chapter and section numbers in headings, in all editions. The
+    # table of contents and sidebar keep their own colors.
+    section-number: thunder
+
   # Page and text colors of the light theme (Flatly) and the dark theme
   # (Darkly). The text colors are the backgrounds flipped. The themes would
   # override these, so make_brand_styles.py passes them on before each render.
@@ -83,9 +87,14 @@ typography:
     family: STIX Two Text
     size: 1rem
     line-height: 1.6
+  # Headings. The color has a light value (light HTML theme, PDF, EPUB) and a
+  # dark value (dark HTML theme), and is passed on by make_brand_styles.py.
   headings:
     family: Roboto Condensed
     weight: 500
+    color:
+      light: thunder
+      dark: white
   # Links and cross-references. The light value is used by the light HTML
   # theme, the PDF and the EPUB; the dark value by the dark HTML theme.
   # Flatly and Darkly set their own link colors, so make_brand_styles.py

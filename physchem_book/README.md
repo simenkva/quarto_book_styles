@@ -16,13 +16,13 @@ AI coding agents: read `AGENTS.md` (Claude Code loads it through `CLAUDE.md`).
 | File | Role |
 |---|---|
 | `_quarto.yml` | Book layout, Flatly (light) / Darkly (dark) themes, MathJax 4, PDF and EPUB settings, callout colors and icons |
-| `_brand.yml` | Color palette (the book's named colors, the numbered `color-1` … `color-9` that point to them, and `recommended-badge`); page and text colors (thunder on white in light mode, white on thunder in dark mode); fonts: STIX Two Text body (1rem, line height 1.6), Roboto Condensed headings (weight 500) |
-| `make_brand_styles.py` | Run before each render: writes the page, text, link and badge colors of `_brand.yml` into `_brand-light.scss`, `_brand-dark.scss` and `_brand-epub.css` (generated, not in git), because Flatly and Darkly would otherwise override them |
+| `_brand.yml` | Color palette (the book's named colors, the numbered `color-1` … `color-9` that point to them, and `recommended-badge` and `section-number`); page and text colors (thunder on white in light mode, white on thunder in dark mode); fonts: STIX Two Text body (1rem, line height 1.6), Roboto Condensed headings (weight 500); link and heading colors per mode |
+| `make_brand_styles.py` | Run before each render: writes the page, text, link, heading, section-number and badge colors of `_brand.yml` into `_brand-light.scss`, `_brand-dark.scss` and `_brand-epub.css` (generated, not in git), because Flatly and Darkly would otherwise override them |
 | `dark.scss` | Computes dark-mode tints (callout headers, borders, subtle backgrounds) by mixing toward the page background instead of black |
-| `theme-rules.scss` | Rules for both HTML themes: the Recommended badge colors, mixed from `recommended-badge` and each theme's page and text colors |
-| `brand_colors.py` | Reads the palette and the light and dark page and text colors from `_brand.yml` for Python figures |
+| `theme-rules.scss` | Rules for both HTML themes: section numbers in headings (`section-number`), and the Recommended badge colors, mixed from `recommended-badge` and each theme's page and text colors |
+| `brand_colors.py` | Reads the palette and the light and dark page, text, link and heading colors from `_brand.yml` for Python figures |
 | `fonts/` | Local fonts and their licenses (both SIL Open Font License 1.1): `.woff2` for HTML and EPUB, `.otf`/`.ttf` copies for the PDF |
-| `pdf-header.tex` | PDF preamble: heading font, code wrapping, Recommended badge, color swatches |
+| `pdf-header.tex` | PDF preamble: heading font and colors, section-number color, code wrapping, Recommended badge, color swatches |
 | `pdf-styles.lua` | PDF counterparts of HTML-only styling: palette colors for LaTeX, badge spans, swatches, font specimens |
 | `styles.css` | MathML font, margin-note stacking, SVG inversion in dark mode (`.dark-invert` for other visuals), figure max width, `.block-center`, `.swatch`, recommended-exercise badge layout |
 | `math_spacing.css` | Spacing around display math |

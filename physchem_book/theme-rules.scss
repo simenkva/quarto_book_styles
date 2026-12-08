@@ -4,6 +4,20 @@
 
 /*-- scss:rules --*/
 
+// Chapter and section numbers in headings, colored by the palette entry
+// section-number in _brand.yml. Quarto gives all section numbers, including
+// those in the table of contents, a muted text color; this leaves the table
+// of contents as it is. (The heading text color, $headings-color, is set in
+// the generated _brand-light.scss and _brand-dark.scss.)
+@if global-variable-exists(brand-section-number) {
+  h1, h2, h3, h4, h5, h6 {
+    .header-section-number,
+    .chapter-number {
+      color: $brand-section-number;
+    }
+  }
+}
+
 // "Recommended" badge, colored by the palette entry recommended-badge in
 // _brand.yml. A light page needs more of the badge color to show it, a dark
 // page less to keep the text readable.

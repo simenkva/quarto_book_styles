@@ -7,6 +7,7 @@
     c["background"]   # page color of the dark theme
     c["foreground"]   # text color of the dark theme
     c["link"]         # link color (typography.link.color)
+    c["headings"]     # heading color (typography.headings.color)
 
 The colors are read from _brand.yml in the folder of this file, the same
 source Quarto builds the stylesheets from. (Quarto also passes the brand to
@@ -51,10 +52,15 @@ def brand_colors(mode="light"):
         if value:
             colors[key] = resolve(value)
 
-    link = (brand.get("typography") or {}).get("link") or {}
-    link_color = link.get("color") if isinstance(link, dict) else None
-    if isinstance(link_color, dict):
-        link_color = link_color.get(mode)
-    if link_color:
-        colors["link"] = resolve(link_color)
+    # Colors of typography elements, given once or per mode. Headings fall
+    # back to the text color.
+    typography = brand.get("typography") or {}
+    for element in ("link", "headings"):
+        settings = typography.get(element) or {}
+        value = settings.get("color") if isinstance(settings, dict) else None
+        if isinstance(value, dict):
+            value = value.get(mode)
+        if value:
+            colors[element] = resolve(value)
+    colors.setdefault("headings", colors.get("foreground"))
     return colors

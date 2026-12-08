@@ -5,9 +5,10 @@ _quarto.yml). It writes:
 
     _brand-light.scss   theme defaults for Flatly (light theme)
     _brand-dark.scss    theme defaults for Darkly (dark theme)
-    _brand-epub.css     link and badge colors for the EPUB
+    _brand-epub.css     link, heading, section number and badge colors for
+                        the EPUB
 
-Why: Flatly and Darkly set their own page, text and link colors, and Quarto
+Why: Flatly and Darkly set their own page, text, link and heading colors, and Quarto
 reads those before the colors of _brand.yml, so the theme's values win. A
 theme file listed after the Bootswatch theme wins over it, but cannot refer to
 brand variables, which are not defined yet at that point. So the values are
@@ -32,6 +33,7 @@ def theme_scss(mode):
         f"$body-bg: {c['background']};",
         f"$body-color: {c['foreground']};",
         f"$link-color: {c['link']};",
+        f"$headings-color: {c['headings']};",
         *([
             # Bootstrap darkens links on hover by mixing in black; on the
             # dark page, lighten them toward the text color instead.
@@ -50,17 +52,44 @@ def mix(color, other, weight):
     )
 
 
+HEADINGS = "h1, h2, h3, h4, h5, h6"
+NUMBERS = ", ".join(
+    f"{h} {n}" for h in HEADINGS.split(", ")
+    for n in (".header-section-number", ".chapter-number")
+)
+
+
+def epub_colors(mode):
+    """Link and heading colors of one mode. A color equal to the text color
+    is left out, so that it follows the reading app's text color."""
+    c = brand_colors(mode)
+    rules = [f"a,\na:visited {{\n  color: {c['link']};\n}}"]
+    if c["headings"] != c["foreground"]:
+        rules.append(f"{HEADINGS} {{\n  color: {c['headings']};\n}}")
+    return rules
+
+
 def epub_css():
     c = brand_colors("light")
     badge = c.get("recommended-badge", c["foreground"])
+    dark = "\n".join(
+        "  " + line for rule in epub_colors("dark") for line in rule.split("\n")
+    )
     return "\n".join([
         f"/* {HEADER} */",
         "",
-        "a,",
-        "a:visited {",
-        f"  color: {c['link']};",
+        "/* Light values, and dark values when the reading app asks for dark. */",
+        *(rule + "\n" for rule in epub_colors("light")),
+        "@media (prefers-color-scheme: dark) {",
+        dark,
         "}",
         "",
+        *([
+            f"{NUMBERS} {{",
+            f"  color: {c['section-number']};",
+            "}",
+            "",
+        ] if "section-number" in c else []),
         "/* As in theme-rules.scss, for the light theme. */",
         ".exercise-recommended {",
         "  display: inline-block;",
