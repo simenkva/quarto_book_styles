@@ -1,0 +1,49 @@
+# Sample chapter {#sec-sample}
+
+:::learning-goals
+- Recognize each style element used in this book
+- See how headings, math, callouts and exercises look
+:::
+
+:::preparations
+Nothing to prepare. This chapter only shows the styles.
+:::
+
+## Headings and text
+
+Body text is set in STIX Two Text, and headings in Roboto Condensed. Inline math looks like $E = \hbar\omega(n + \tfrac12)$, and display math like this:
+
+$$
+\hat{H}\psi(x) = -\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} + V(x)\psi(x) = E\psi(x).
+$$ {#eq-schroedinger}
+
+Equations can be cross-referenced, as in @eq-schroedinger.
+
+:::{.column-margin}
+Margin notes sit beside the text on wide screens and move into the text on narrow ones.
+:::
+
+:::fact
+## Optional heading
+Put important results in a `fact` callout.
+:::
+
+:::visualization
+Link to an interactive app or other teaching resource here.
+:::
+
+::: {.callout-note}
+The standard Quarto callouts work as usual.
+:::
+
+## Exercises
+
+:::{#exr-sample .recommended}
+## A recommended exercise
+Exercises with the `.recommended` class get a badge in the title.
+:::
+
+:::{#exr-plain}
+## An ordinary exercise
+This one has no badge.
+:::

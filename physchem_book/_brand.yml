@@ -1,0 +1,47 @@
+typography:
+  fonts:
+    - family: Roboto Condensed
+      source: file
+      files:
+        - path: fonts/RobotoCondensed-Regular.woff2
+          weight: 400
+          style: normal
+        - path: fonts/RobotoCondensed-Medium.woff2
+          weight: 500
+          style: normal
+        - path: fonts/RobotoCondensed-Bold.woff2
+          weight: 700
+          style: normal
+
+    - family: STIX Two Text
+      source: file
+      files:
+        - path: fonts/STIXTwoText-Regular.woff2
+          weight: 400
+          style: normal
+        - path: fonts/STIXTwoText-Italic.woff2
+          weight: 400
+          style: italic
+        - path: fonts/STIXTwoText-Bold.woff2
+          weight: 700
+          style: normal
+        - path: fonts/STIXTwoText-BoldItalic.woff2
+          weight: 700
+          style: italic
+
+    - family: STIX Two Math
+      source: file
+      files:
+        - path: fonts/STIXTwoMath-Regular.woff2
+          weight: 400
+          style: normal
+
+  base: 
+    family: STIX Two Text
+    size: 1rem
+    line-height: 1.6
+  headings:
+    family: Roboto Condensed
+    weight: 500
+
+

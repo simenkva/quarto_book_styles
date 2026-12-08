@@ -1,0 +1,14 @@
+<script>
+  // Quarto (1.9) passes figure captions to the lightbox as plain text, which drops the
+  // math. Replace the lightbox caption with the figure's own caption, which MathJax
+  // has already typeset on the page.
+  window.addEventListener('load', () => {
+    if (typeof lightboxQuarto === 'undefined') return;
+    lightboxQuarto.on('slide_after_load', ({slideNode, trigger}) => {
+      const captionId = trigger && trigger.closest('[aria-describedby]')?.getAttribute('aria-describedby');
+      const caption = captionId && document.getElementById(captionId);
+      const title = slideNode.querySelector('.gslide-title');
+      if (caption && title) title.innerHTML = caption.innerHTML;
+    });
+  });
+</script>

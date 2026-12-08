@@ -1,0 +1,68 @@
+/* Apply the bundled math font to native MathML. */
+math {
+  font-family: "STIX Two Math", "Latin Modern Math", "Cambria Math", serif;
+}
+
+/* Keep margin blocks below the sidebar/TOC rather than behind it. */
+main.content .no-row-height.column-margin.column-container,
+main.content .column-margin.column-container {
+  position: relative;
+  z-index: 1 !important;
+}
+
+/* Reverse SVG artwork automatically in the dark theme. */
+html[data-bs-theme="dark"] img[src$=".svg"],
+body[data-bs-theme="dark"] img[src$=".svg"],
+.quarto-dark img[src$=".svg"] {
+  filter: invert(100%) hue-rotate(180deg);
+}
+
+/* Apply the same treatment to any explicitly marked visual. */
+html[data-bs-theme="dark"] .dark-invert img,
+html[data-bs-theme="dark"] .dark-invert svg,
+html[data-bs-theme="dark"] .dark-invert canvas,
+body[data-bs-theme="dark"] .dark-invert img,
+body[data-bs-theme="dark"] .dark-invert svg,
+body[data-bs-theme="dark"] .dark-invert canvas,
+.quarto-dark .dark-invert img,
+.quarto-dark .dark-invert svg,
+.quarto-dark .dark-invert canvas {
+  filter: invert(100%) hue-rotate(180deg);
+}
+
+/* Invert callout icons in the dark theme, like .dark-invert. */
+html[data-bs-theme="dark"] .callout .callout-icon::before,
+body[data-bs-theme="dark"] .callout .callout-icon::before,
+.quarto-dark .callout .callout-icon::before {
+  filter: invert(100%) hue-rotate(180deg);
+}
+
+/* Never let a figure be wider than its column: Quarto writes the image's
+   natural pixel width into the HTML, which causes horizontal scrolling when
+   that is wider than the text column. Scale such figures down instead. */
+img.figure-img {
+  max-width: 100%;
+  height: auto;
+}
+
+.block-center {
+  width: fit-content;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* Recommended badges in exercise titles and inline examples. */
+.exercise-recommended {
+  display: inline-block;
+  padding: 0.15em 0.5em;
+  border: 1px solid currentColor;
+  border-radius: 0.45em;
+  background-color: var(--bs-success-bg-subtle, #d1e7dd);
+  color: var(--bs-success-text-emphasis, #0f5132);
+  font-size: 0.75em;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.2;
+  vertical-align: 0.12em;
+  white-space: nowrap;
+}

@@ -1,0 +1,9 @@
+/* Pandoc/Quarto MathML display math */
+/* Display equations (MathML) */
+math[display="block"]{
+  display: block;          /* ensure it’s block-level */
+  margin: 1.0em 0;         /* space above/below */
+}
+
+
+

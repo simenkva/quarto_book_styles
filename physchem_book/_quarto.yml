@@ -1,0 +1,91 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+    - fonts/**
+
+book:
+  title: "Book Title"
+  author: "Author Name"
+  date: last-modified
+  downloads: [epub]
+  chapters:
+    - index.qmd
+    - chapter.qmd
+
+execute:
+  echo: false
+  freeze: auto
+
+format:
+  html:
+    lightbox: true
+    theme:
+      light: flatly
+      dark: darkly
+    html-math-method:
+      method: mathjax
+      url: "https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml-nofont.js"
+    include-in-header:
+      - mathjax-config.html
+    include-after-body: lightbox-math.html
+    css:
+      - styles.css
+      - math_spacing.css
+    toc-depth: 3
+
+  epub:
+    toc: true
+    toc-depth: 3
+    css: epub_styles.css
+    epub-fonts:
+      - fonts/RobotoCondensed-Regular.woff2
+      - fonts/RobotoCondensed-Medium.woff2
+      - fonts/RobotoCondensed-Bold.woff2
+      - fonts/STIXTwoText-Regular.woff2
+      - fonts/STIXTwoText-Italic.woff2
+      - fonts/STIXTwoText-Bold.woff2
+      - fonts/STIXTwoText-BoldItalic.woff2
+      - fonts/STIXTwoMath-Regular.woff2
+
+custom-callout:
+  fact:
+    title: "Fact"
+    color: "#3EAF3E"
+    html:
+      icon:
+        png: "icons/atom.png"
+    epub:
+      icon: "icons/atom.png"
+
+  visualization:
+    title: "Visualization app"
+    color: "#E0479E"
+    html:
+      icon:
+        png: "icons/visualization.png"
+    epub:
+      icon: "icons/visualization.png"
+
+  learning-goals:
+    title: "Learning Goals"
+    color: "#8B81FF"
+    html:
+      icon:
+        png: "icons/learning-goals.png"
+    epub:
+      icon: "icons/learning-goals.png"
+
+  preparations:
+    title: "Preparations"
+    color: "#8B81FF"
+    html:
+      icon:
+        png: "icons/books.png"
+    epub:
+      icon: "icons/books.png"
+
+filters:
+  - custom-callout
+  - at: post-render
+    path: recommended-exercises.lua
