@@ -36,6 +36,142 @@ Link to an interactive app or other teaching resource here.
 The standard Quarto callouts work as usual.
 :::
 
+## Figures
+
+Figures made in Python take their colors from `_brand.yml` through the `brand_colors` helper. The chunk draws the figure twice, once for each theme, and the page shows the one that matches. @fig-sample shows four plots in the palette colors.
+
+::: {#fig-sample}
+```{python}
+#| renderings: [light, dark]
+import matplotlib.pyplot as plt
+import numpy as np
+from numpy.polynomial.hermite import hermval
+
+from brand_colors import brand_colors
+
+
+def sample_figure(mode):
+    c = brand_colors(mode)
+    curves = [c["color-1"], c["color-2"], c["color-3"]]
+    style = {
+        "figure.facecolor": c["background"],
+        "axes.facecolor": c["background"],
+        "axes.edgecolor": c["foreground"],
+        "axes.labelcolor": c["foreground"],
+        "axes.prop_cycle": plt.cycler(color=curves),
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "text.color": c["foreground"],
+        "xtick.color": c["foreground"],
+        "ytick.color": c["foreground"],
+        "legend.frameon": False,
+        "lines.linewidth": 2,
+        # STIX matches the body and math fonts of the book.
+        "font.family": "STIXGeneral",
+        "mathtext.fontset": "stix",
+        "font.size": 11,
+    }
+    with plt.rc_context(style):
+        fig, axs = plt.subplots(2, 2, figsize=(8, 6), layout="constrained")
+        (ax_a, ax_b), (ax_c, ax_d) = axs
+
+        # (a) Harmonic-oscillator wavefunctions, offset by their energies.
+        x = np.linspace(-4.5, 4.5, 400)
+        ax_a.plot(x, x**2 / 2, color=c["foreground"], linewidth=1)
+        for n in range(3):
+            coef = np.zeros(n + 1)
+            coef[n] = 1
+            norm = 1 / np.sqrt(2.0**n * np.prod(range(1, n + 1)) * np.sqrt(np.pi))
+            psi = norm * hermval(x, coef) * np.exp(-x**2 / 2)
+            ax_a.plot(x, n + 0.5 + 0.8 * psi)
+            ax_a.text(4.8, n + 0.5, f"$n = {n}$", va="center", color=curves[n])
+        ax_a.set(xlabel="$x$", ylabel=r"$E/\hbar\omega$", xlim=(-4.5, 6.3), ylim=(0, 3.5))
+
+        # (b) Maxwell–Boltzmann speed distributions for N2.
+        m = 28e-3 / 6.022e23
+        k = 1.381e-23
+        v = np.linspace(0, 1500, 400)
+        for T in (300, 600, 1200):
+            f = 4 * np.pi * (m / (2 * np.pi * k * T))**1.5 * v**2 * np.exp(-m * v**2 / (2 * k * T))
+            ax_b.plot(v, 1e3 * f, label=f"{T} K")
+        ax_b.set(xlabel=r"$v$ / m s$^{-1}$", ylabel=r"$f(v)$ / 10$^{-3}$ s m$^{-1}$")
+        ax_b.legend()
+
+        # (c) Morse potential and the harmonic approximation at its minimum.
+        r = np.linspace(0.6, 3.5, 400)
+        D, a, r0 = 4.5, 1.9, 1.0
+        ax_c.plot(r, D * (1 - np.exp(-a * (r - r0)))**2 - D, label="Morse")
+        ax_c.plot(r, D * a**2 * (r - r0)**2 - D, label="Harmonic")
+        ax_c.axhline(0, color=c["foreground"], linewidth=0.8, linestyle=":")
+        ax_c.set(xlabel=r"$r$ / Å", ylabel=r"$V$ / eV", ylim=(-5, 3))
+        ax_c.legend(loc="lower right")
+
+        # (d) Consecutive first-order reactions A -> B -> C.
+        t = np.linspace(0, 10, 400)
+        k1, k2 = 1.0, 0.4
+        A = np.exp(-k1 * t)
+        B = k1 / (k2 - k1) * (np.exp(-k1 * t) - np.exp(-k2 * t))
+        ax_d.plot(t, A, label="[A]")
+        ax_d.plot(t, B, label="[B]")
+        ax_d.plot(t, 1 - A - B, label="[C]")
+        ax_d.set(xlabel=r"$k_1 t$", ylabel=r"$c/c_0$")
+        ax_d.legend()
+
+        for ax, tag in zip(axs.flat, "abcd"):
+            ax.set_title(f"({tag})", loc="left")
+        plt.show()
+
+
+for mode in ("light", "dark"):
+    sample_figure(mode)
+```
+
+Four plots in the book's colors. (a) Harmonic-oscillator wavefunctions $\psi_n$. (b) Maxwell–Boltzmann speed distributions at three temperatures. (c) A Morse potential and its harmonic approximation. (d) Concentrations in the consecutive reaction $\mathrm{A} \to \mathrm{B} \to \mathrm{C}$.
+:::
+
+::: {.callout-tip collapse="true"}
+## Coding a figure for both themes
+
+1. Write a function that draws the figure for one mode, and take every color from `c = brand_colors(mode)`: `c["color-1"]` and so on for curves, `c["foreground"]` for text and axes, `c["background"]` for the figure. Avoid hex codes and matplotlib's default colors, which assume a white page.
+2. In the chunk, call the function for `"light"` first and `"dark"` second, and mark the chunk `renderings: [light, dark]`. The order of the drawings must match that list.
+3. Put the label and caption on a `::: {#fig-…}` div around the chunk, not in the chunk. A labeled chunk with two drawings becomes two subfigures.
+4. Keep the default PNG output. The dark theme inverts SVG images, which would undo the dark drawing.
+5. The book freezes code output. After changing colors in `_brand.yml`, run `quarto render chapter.qmd` to redraw the figures of that chapter.
+
+A minimal figure:
+
+````markdown
+::: {#fig-example}
+```{{python}}
+#| renderings: [light, dark]
+import matplotlib.pyplot as plt
+from brand_colors import brand_colors
+
+def draw(mode):
+    c = brand_colors(mode)
+    style = {
+        "figure.facecolor": c["background"],
+        "axes.facecolor": c["background"],
+        "axes.edgecolor": c["foreground"],
+        "axes.labelcolor": c["foreground"],
+        "text.color": c["foreground"],
+        "xtick.color": c["foreground"],
+        "ytick.color": c["foreground"],
+    }
+    with plt.rc_context(style):
+        fig, ax = plt.subplots()
+        ax.plot([0, 1], [0, 1], color=c["color-1"])
+        plt.show()
+
+for mode in ("light", "dark"):
+    draw(mode)
+```
+
+Caption of the figure.
+:::
+````
+:::
+
 ## Exercises
 
 :::{#exr-sample .recommended}

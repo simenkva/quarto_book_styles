@@ -55,9 +55,10 @@ Each place that sets a color uses the numbered names:
 
 - **`_quarto.yml`**: callout colors, for example `color: color-1`. The `custom-callout` extension looks the name up in `_brand.yml`.
 - **CSS** (HTML edition only): `var(--brand-color-1)`.
+- **Python figures**: `brand_colors("light")` or `brand_colors("dark")` from `brand_colors.py` returns the palette and that theme's page and text colors. Draw the figure once per theme and mark the chunk `renderings: [light, dark]`; see @sec-sample for an example.
 - **Pages**: the shortcode `{{{< brand color color-1 >}}}` inserts the color value, also inside a `style` attribute. The swatches on this page are made that way.
 
-The page and text colors are set in `_brand.yml` as `color.background` and `color.foreground`: thunder text on white in the light theme, and white text on thunder in the dark theme. Darkly sets its own page and text colors, which win over `_brand.yml`, so `dark.scss` repeats the dark values; change both files together. Links keep the Bootswatch colors: teal (`#18BC9C`) in Flatly and green (`#00BC8C`) in Darkly. The EPUB edition leaves page and text colors to the reader.
+The page and text colors are set in `_brand.yml` as `color.background` and `color.foreground`: thunder text on white in the light theme, and white text on thunder in the dark theme. Darkly sets its own page and text colors, which win over `_brand.yml`, so `dark.scss` repeats the dark values; change both files together. In the dark theme, tinted elements such as the [Recommended]{.exercise-recommended} badge, callout headers and borders are mixed toward the page background rather than toward black, so they take on its hue. Links keep the Bootswatch colors: teal (`#18BC9C`) in Flatly and green (`#00BC8C`) in Darkly. The EPUB edition leaves page and text colors to the reader.
 
 | Callout | Title | Color | Use for |
 |:--------|:------|:------|:--------|

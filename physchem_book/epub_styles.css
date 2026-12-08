@@ -97,3 +97,19 @@ img.svg-invert {
   vertical-align: -0.1em;
   border-radius: 0.2em;
 }
+
+/* Figures drawn for both themes (renderings: [light, dark]) carry both
+   images. Show the one that matches the reader's color scheme. */
+.dark-content {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .light-content {
+    display: none;
+  }
+
+  .dark-content {
+    display: block;
+  }
+}

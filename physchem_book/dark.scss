@@ -9,3 +9,45 @@
 // Keep them in step with _brand.yml: thunder and white.
 $body-bg: #2c2029; // thunder
 $body-color: #ffffff; // white
+
+/*-- scss:rules --*/
+
+// Bootstrap's dark-mode colors.
+//
+// Quarto's dark theme never sets data-bs-theme="dark", so Bootstrap's own
+// dark-mode values are never used and the light-mode ones apply: pale
+// "subtle" backgrounds (as in the Recommended badge), light borders and black
+// emphasis text. Recompute them with Bootstrap's dark-mode recipe, but mix
+// toward the page background ($body-bg) instead of black and toward the text
+// color ($body-color) instead of white.
+:root {
+  @each $name in primary, secondary, success, info, warning, danger {
+    $color: map-get($theme-colors, $name);
+    --#{$prefix}#{$name}-text-emphasis: #{mix($body-color, $color, 40%)};
+    --#{$prefix}#{$name}-bg-subtle: #{mix($body-bg, $color, 80%)};
+    --#{$prefix}#{$name}-border-subtle: #{mix($body-bg, $color, 40%)};
+  }
+
+  $secondary-bg: mix($body-color, $body-bg, 8%);
+  $tertiary-bg: mix($body-color, $body-bg, 4%);
+  --#{$prefix}emphasis-color: #{$body-color};
+  --#{$prefix}emphasis-color-rgb: #{to-rgb($body-color)};
+  --#{$prefix}secondary-bg: #{$secondary-bg};
+  --#{$prefix}secondary-bg-rgb: #{to-rgb($secondary-bg)};
+  --#{$prefix}tertiary-bg: #{$tertiary-bg};
+  --#{$prefix}tertiary-bg-rgb: #{to-rgb($tertiary-bg)};
+  --#{$prefix}border-color: #{mix($body-color, $body-bg, 20%)};
+}
+
+// Quarto darkens callout headers and keyboard keys on a dark page by mixing
+// 70% black into them. Mix 70% of the page background in instead.
+@each $name, $info in $callouts {
+  div.callout-#{$name}.callout-style-default > .callout-header {
+    background-color: mix($body-bg, map-get($info, "color"), 70%);
+  }
+}
+
+kbd,
+.kbd {
+  background-color: mix($body-bg, $gray-100, 70%);
+}
