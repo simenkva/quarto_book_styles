@@ -30,10 +30,12 @@ body[data-bs-theme="dark"] .dark-invert canvas,
   filter: invert(100%) hue-rotate(180deg);
 }
 
-/* Invert callout icons in the dark theme, like .dark-invert. */
-html[data-bs-theme="dark"] .callout .callout-icon::before,
-body[data-bs-theme="dark"] .callout .callout-icon::before,
-.quarto-dark .callout .callout-icon::before {
+/* Invert the icons of custom callouts (black PNG line art) in the dark theme,
+   like .dark-invert. Quarto's built-in callouts are left out: their icons are
+   drawn in the callout color, which the dark theme already suits. */
+html[data-bs-theme="dark"] .callout:not(.callout-note, .callout-tip, .callout-warning, .callout-caution, .callout-important) .callout-icon::before,
+body[data-bs-theme="dark"] .callout:not(.callout-note, .callout-tip, .callout-warning, .callout-caution, .callout-important) .callout-icon::before,
+.quarto-dark .callout:not(.callout-note, .callout-tip, .callout-warning, .callout-caution, .callout-important) .callout-icon::before {
   filter: invert(100%) hue-rotate(180deg);
 }
 

@@ -83,8 +83,8 @@ img.svg-invert {
     filter: invert(100%) hue-rotate(180deg);
   }
 
-  /* Callout icons. */
-  .callout .callout-icon::before {
+  /* Icons of custom callouts; built-in ones are drawn in the callout color. */
+  .callout:not(.callout-note, .callout-tip, .callout-warning, .callout-caution, .callout-important) .callout-icon::before {
     filter: invert(100%) hue-rotate(180deg);
   }
 }

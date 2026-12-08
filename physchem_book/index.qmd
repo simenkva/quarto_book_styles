@@ -9,7 +9,7 @@ This book uses the **physchem_book** style, the layout of *Lecture Notes in Phys
 - **Math that matches the text.** MathJax 4 typesets equations in STIX Two, the math companion of the body font.
 - **Callouts for teaching.** Four custom callouts, each with its own color and icon, sit alongside the standard Quarto callouts.
 - **Recommended exercises.** Exercises marked `.recommended` get a [Recommended]{.exercise-recommended} badge in their title.
-- **Dark mode for figures.** In the dark theme, SVG images and callout icons are inverted automatically. Add the class `.dark-invert` to a block to invert any other image, SVG or canvas inside it.
+- **Dark mode for figures.** In the dark theme, SVG images and the icons of the custom callouts are inverted automatically; the built-in callouts draw their icons in the callout color. Add the class `.dark-invert` to a block to invert any other image, SVG or canvas inside it.
 - **Local fonts.** All fonts ship with the book in `fonts/`: `.woff2` files for HTML and EPUB, OpenType copies for the PDF. The HTML edition loads only MathJax from a CDN.
 
 ## Typefaces
