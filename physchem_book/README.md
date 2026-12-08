@@ -9,6 +9,8 @@ quarto preview      # live preview
 quarto render       # HTML and EPUB in _book/
 ```
 
+AI coding agents: read `AGENTS.md` (Claude Code loads it through `CLAUDE.md`).
+
 ## What sets the look
 
 | File | Role |
