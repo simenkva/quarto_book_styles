@@ -170,6 +170,25 @@ local function metaValueToString(value)
   return text ~= "" and text or nil
 end
 
+---Resolves a color from metadata. A name from the `color.palette` of
+---_brand.yml (such as `color-1`) becomes the color it stands for; any other
+---value is returned unchanged.
+---@param value any
+---@return string|nil
+local function resolveColor(value)
+  local color = metaValueToString(value)
+  if color == nil then
+    return nil
+  end
+  if quarto ~= nil and quarto.brand ~= nil and quarto.brand.get_color_css ~= nil then
+    local ok, brandColor = pcall(quarto.brand.get_color_css, "light", color)
+    if ok and brandColor ~= nil then
+      return brandColor
+    end
+  end
+  return color
+end
+
 ---Returns a nested metadata value by path segments
 ---@param value any
 ---@param path string[]
@@ -507,8 +526,8 @@ local function parseCustomCallouts(meta)
         html_icon_png = htmlIconPng,
         html_icon_svg = htmlIconSvg,
         epub_icon_png = epubIconPng,
-        color = v.color or nil,
-        background_color = v['background-color'] or nil
+        color = resolveColor(v.color),
+        background_color = resolveColor(v['background-color'])
       }
     end
   end

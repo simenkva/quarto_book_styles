@@ -1,3 +1,79 @@
 # Preface {.unnumbered}
 
-This is a style sample. Replace it with your own preface.
+This book uses the **physchem_book** style, the layout of *Lecture Notes in Physical Chemistry II*. This preface describes the style, and @sec-sample shows each element in use. Replace both with your own content.
+
+## The style in brief
+
+- **Two editions.** The HTML edition has a light theme (Bootswatch Flatly) and a dark theme (Darkly), with a toggle in the sidebar. An EPUB edition is built alongside it and linked as a download.
+- **Serif text, condensed sans headings.** Body text is set in STIX Two Text and headings in Roboto Condensed, which keeps headings compact and distinct from the text.
+- **Math that matches the text.** MathJax 4 typesets equations in STIX Two, the math companion of the body font.
+- **Callouts for teaching.** Four custom callouts, each with its own color and icon, sit alongside the standard Quarto callouts.
+- **Recommended exercises.** Exercises marked `.recommended` get a [Recommended]{.exercise-recommended} badge in their title.
+- **Dark mode for figures.** In the dark theme, SVG images and callout icons are inverted automatically. Add the class `.dark-invert` to a block to invert any other image, SVG or canvas inside it.
+- **Local fonts.** All fonts ship with the book in `fonts/`. The HTML edition loads only MathJax from a CDN.
+
+## Typefaces
+
+| Role | Typeface | Weight and style | Specimen |
+|:-----|:---------|:-----------------|:---------|
+| Body text | STIX Two Text | Regular 400 | [Sphinx of black quartz, judge my vow. 0123456789]{style="font-family: 'STIX Two Text'; font-weight: 400; font-style: normal;"} |
+| | | Italic 400 | [Sphinx of black quartz, judge my vow. 0123456789]{style="font-family: 'STIX Two Text'; font-weight: 400; font-style: italic;"} |
+| | | Bold 700 | [Sphinx of black quartz, judge my vow. 0123456789]{style="font-family: 'STIX Two Text'; font-weight: 700; font-style: normal;"} |
+| | | Bold italic 700 | [Sphinx of black quartz, judge my vow. 0123456789]{style="font-family: 'STIX Two Text'; font-weight: 700; font-style: italic;"} |
+| Headings | Roboto Condensed | Medium 500 | [Thermodynamics of mixing]{style="font-family: 'Roboto Condensed'; font-weight: 500; font-size: 1.25em;"} |
+| | | Regular 400 | [Thermodynamics of mixing]{style="font-family: 'Roboto Condensed'; font-weight: 400; font-size: 1.25em;"} |
+| | | Bold 700 | [Thermodynamics of mixing]{style="font-family: 'Roboto Condensed'; font-weight: 700; font-size: 1.25em;"} |
+| Math | STIX Two Math | Regular 400 | $\displaystyle \Delta G = \Delta H - T\Delta S, \quad \int_0^\infty e^{-\beta\varepsilon}\,d\varepsilon = \frac{1}{\beta}$ |
+
+: Typefaces of the style. All are licensed under the SIL Open Font License 1.1. {#tbl-fonts tbl-colwidths="[10,17,15,58]"}
+
+All headings use the medium weight (500). The regular and bold weights of Roboto Condensed are bundled for use in custom elements.
+
+Body text is set at 1rem with a line height of 1.6. Both sizes are set in `_brand.yml`, which also declares the font files.
+
+In the HTML edition, MathJax draws equations with its own copy of STIX Two (the `mathjax-stix2` font). The bundled `STIXTwoMath-Regular.woff2` is used by the EPUB edition, whose readers render math as MathML. If a reader lacks the bundled fonts, the EPUB falls back to Georgia for text, Arial Narrow for headings and Latin Modern Math or Cambria Math for equations.
+
+## Colors
+
+All the book's colors are defined in one place: `color.palette` in `_brand.yml`. It lists the eleven named colors of the book's color scheme, and nine numbered colors that each point to one of them. Refer to the numbered names, and to change a color throughout the book, point its number at another color.
+
+| Name | Points to | Color | Used for |
+|:-----|:----------|:------|:---------|
+| `color-1` | apple | []{.swatch style="background-color: {{< brand color color-1 >}};"} `{{< brand color color-1 >}}` | Fact callouts |
+| `color-2` | cerise | []{.swatch style="background-color: {{< brand color color-2 >}};"} `{{< brand color color-2 >}}` | Visualization callouts |
+| `color-3` | dark-melrose | []{.swatch style="background-color: {{< brand color color-3 >}};"} `{{< brand color color-3 >}}` | Learning-goals and preparations callouts |
+| `color-4` | pastel-green | []{.swatch style="background-color: {{< brand color color-4 >}};"} `{{< brand color color-4 >}}` |  |
+| `color-5` | melrose | []{.swatch style="background-color: {{< brand color color-5 >}};"} `{{< brand color color-5 >}}` |  |
+| `color-6` | french-pass | []{.swatch style="background-color: {{< brand color color-6 >}};"} `{{< brand color color-6 >}}` |  |
+| `color-7` | marigold-yellow | []{.swatch style="background-color: {{< brand color color-7 >}};"} `{{< brand color color-7 >}}` |  |
+| `color-8` | white-ice | []{.swatch style="background-color: {{< brand color color-8 >}};"} `{{< brand color color-8 >}}` |  |
+| `color-9` | thunder | []{.swatch style="background-color: {{< brand color color-9 >}};"} `{{< brand color color-9 >}}` | Text in the light theme, page in the dark theme |
+
+: The numbered colors. The scheme's other named colors, black and white, are defined but not numbered. {#tbl-palette}
+
+Each place that sets a color uses the numbered names:
+
+- **`_quarto.yml`**: callout colors, for example `color: color-1`. The `custom-callout` extension looks the name up in `_brand.yml`.
+- **CSS** (HTML edition only): `var(--brand-color-1)`.
+- **Pages**: the shortcode `{{{< brand color color-1 >}}}` inserts the color value, also inside a `style` attribute. The swatches on this page are made that way.
+
+The page and text colors are set in `_brand.yml` as `color.background` and `color.foreground`: thunder text on white in the light theme, and white text on thunder in the dark theme. Darkly sets its own page and text colors, which win over `_brand.yml`, so `dark.scss` repeats the dark values; change both files together. Links keep the Bootswatch colors: teal (`#18BC9C`) in Flatly and green (`#00BC8C`) in Darkly. The EPUB edition leaves page and text colors to the reader.
+
+| Callout | Title | Color | Use for |
+|:--------|:------|:------|:--------|
+| `:::fact` | Fact | []{.swatch style="background-color: {{< brand color color-1 >}};"} `color-1` | Results to remember |
+| `:::visualization` | Visualization app | []{.swatch style="background-color: {{< brand color color-2 >}};"} `color-2` | Links to interactive apps |
+| `:::learning-goals` | Learning Goals | []{.swatch style="background-color: {{< brand color color-3 >}};"} `color-3` | Goals at the start of a chapter |
+| `:::preparations` | Preparations | []{.swatch style="background-color: {{< brand color color-3 >}};"} `color-3` | What to read or review first |
+
+: Custom callouts. Colors and icons are set under `custom-callout` in `_quarto.yml`. {#tbl-callouts}
+
+## Layout
+
+The HTML edition uses the standard Quarto book layout: chapters in the left sidebar, the table of contents of the current chapter (down to level 3) on the right, and margin notes in the right margin on wide screens. The style adds a few adjustments:
+
+- Figures never grow wider than the text column. Click a figure to open it in a lightbox; the caption keeps its typeset math.
+- Margin notes stay below the sidebar instead of slipping behind it.
+- The class `.block-center` centers a block at its natural width, for example a narrow table.
+
+See `README.md` for the file that sets each part of the style.

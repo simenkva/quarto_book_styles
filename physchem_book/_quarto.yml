@@ -22,7 +22,7 @@ format:
     lightbox: true
     theme:
       light: flatly
-      dark: darkly
+      dark: [darkly, dark.scss]
     html-math-method:
       method: mathjax
       url: "https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml-nofont.js"
@@ -51,7 +51,7 @@ format:
 custom-callout:
   fact:
     title: "Fact"
-    color: "#3EAF3E"
+    color: color-1
     html:
       icon:
         png: "icons/atom.png"
@@ -60,7 +60,7 @@ custom-callout:
 
   visualization:
     title: "Visualization app"
-    color: "#E0479E"
+    color: color-2
     html:
       icon:
         png: "icons/visualization.png"
@@ -69,7 +69,7 @@ custom-callout:
 
   learning-goals:
     title: "Learning Goals"
-    color: "#8B81FF"
+    color: color-3
     html:
       icon:
         png: "icons/learning-goals.png"
@@ -78,7 +78,7 @@ custom-callout:
 
   preparations:
     title: "Preparations"
-    color: "#8B81FF"
+    color: color-3
     html:
       icon:
         png: "icons/books.png"

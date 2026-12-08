@@ -88,3 +88,12 @@ img.svg-invert {
     filter: invert(100%) hue-rotate(180deg);
   }
 }
+
+/* Color swatch for palette tables: []{.swatch style="background-color: ..."} */
+.swatch {
+  display: inline-block;
+  width: 1.4em;
+  height: 1em;
+  vertical-align: -0.1em;
+  border-radius: 0.2em;
+}

@@ -1,3 +1,41 @@
+color:
+  palette:
+    # The book's color scheme ("BOOK 1").
+    white-ice: "#e6fbfb"
+    thunder: "#2c2029"
+    pastel-green: "#7ae17a"
+    apple: "#3eaf3e"
+    french-pass: "#b8e1ff"
+    melrose: "#bcb6ff"
+    dark-melrose: "#8b81ff"
+    cerise: "#e0479e"
+    black: "#000000"
+    white: "#ffffff"
+    marigold-yellow: "#f8f67b"
+
+    # Numbered colors for use in the book. Refer to these, not to the names
+    # above, so that a color can be swapped in one place. In CSS they are
+    # available as var(--brand-color-1) and so on.
+    color-1: apple
+    color-2: cerise
+    color-3: dark-melrose
+    color-4: pastel-green
+    color-5: melrose
+    color-6: french-pass
+    color-7: marigold-yellow
+    color-8: white-ice
+    color-9: thunder
+
+  # Page and text colors of the light theme (Flatly) and the dark theme
+  # (Darkly). The text colors are the backgrounds flipped. Darkly overrides
+  # the dark values, so dark.scss repeats them: change both together.
+  background:
+    light: white
+    dark: thunder
+  foreground:
+    light: thunder
+    dark: white
+
 typography:
   fonts:
     - family: Roboto Condensed

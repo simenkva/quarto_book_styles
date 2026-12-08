@@ -1,0 +1,11 @@
+/*-- scss:defaults --*/
+
+// Page and text colors of the dark theme.
+//
+// Darkly sets its own $body-bg and $body-color before Quarto reads
+// _brand.yml, so color.background.dark and color.foreground.dark there do not
+// reach the dark theme. The palette variables ($brand-thunder and so on) are
+// not defined yet at this point either, so the values are repeated here.
+// Keep them in step with _brand.yml: thunder and white.
+$body-bg: #2c2029; // thunder
+$body-color: #ffffff; // white
