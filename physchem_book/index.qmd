@@ -39,13 +39,13 @@ All the book's colors are defined in one place: `color.palette` in `_brand.yml`.
 
 | Name | Points to | Color | Used for |
 |:-----|:----------|:------|:---------|
-| `color-1` | apple | []{.swatch style="background-color: {{< brand color color-1 >}};"} `{{< brand color color-1 >}}` | Fact callouts |
+| `color-1` | apple | []{.swatch style="background-color: {{< brand color color-1 >}};"} `{{< brand color color-1 >}}` | Fact and tip callouts (`success`) |
 | `color-2` | cerise | []{.swatch style="background-color: {{< brand color color-2 >}};"} `{{< brand color color-2 >}}` | Visualization callouts |
-| `color-3` | dark-melrose | []{.swatch style="background-color: {{< brand color color-3 >}};"} `{{< brand color color-3 >}}` | Learning-goals and preparations callouts |
+| `color-3` | dark-melrose | []{.swatch style="background-color: {{< brand color color-3 >}};"} `{{< brand color color-3 >}}` | `primary`; learning-goals and preparations callouts |
 | `color-4` | pastel-green | []{.swatch style="background-color: {{< brand color color-4 >}};"} `{{< brand color color-4 >}}` |  |
 | `color-5` | melrose | []{.swatch style="background-color: {{< brand color color-5 >}};"} `{{< brand color color-5 >}}` |  |
-| `color-6` | french-pass | []{.swatch style="background-color: {{< brand color color-6 >}};"} `{{< brand color color-6 >}}` |  |
-| `color-7` | marigold-yellow | []{.swatch style="background-color: {{< brand color color-7 >}};"} `{{< brand color color-7 >}}` |  |
+| `color-6` | french-pass | []{.swatch style="background-color: {{< brand color color-6 >}};"} `{{< brand color color-6 >}}` | Note callouts (`info`) |
+| `color-7` | marigold-yellow | []{.swatch style="background-color: {{< brand color color-7 >}};"} `{{< brand color color-7 >}}` | Warning callouts (`warning`) |
 | `color-8` | white-ice | []{.swatch style="background-color: {{< brand color color-8 >}};"} `{{< brand color color-8 >}}` |  |
 | `color-9` | thunder | []{.swatch style="background-color: {{< brand color color-9 >}};"} `{{< brand color color-9 >}}` | Text in the light theme, page in the dark theme |
 
@@ -59,6 +59,8 @@ Each place that sets a color uses the numbered names:
 - **Pages**: the shortcode `{{{< brand color color-1 >}}}` inserts the color value, also inside a `style` attribute. The swatches on this page are made that way.
 
 The page and text colors are set in `_brand.yml` as `color.background` and `color.foreground`: thunder text on white in the light theme, and white text on thunder in the dark theme. Links and cross-references take their color from `typography.link.color` in `_brand.yml`, with separate light and dark values: the light one for the light theme, the PDF and the EPUB, the dark one for the dark theme. In the dark theme, links lighten on hover. Flatly and Darkly set their own page, text and link colors, which would win over `_brand.yml`, so before each render `make_brand_styles.py` writes the `_brand.yml` values into small theme files that override them. In the dark theme, tinted elements such as callout headers and borders are mixed toward the page background rather than toward black, so they take on its hue. The [Recommended]{.exercise-recommended} badge takes its color from the palette entry `recommended-badge`, mixed with the page color for its background and with the text color for its text, in every edition. The EPUB edition sets the link color and leaves page and text colors to the reader.
+
+Bootstrap's theme colors `primary`, `success`, `info` and `warning` are also set in `_brand.yml`, as `color.primary` and so on. Quarto's built-in callouts take theirs from them in HTML and PDF: note from `info`, tip from `success`, warning from `warning`. Caution, important and `danger` keep the theme's colors. The EPUB does not color built-in callouts.
 
 | Callout | Title | Color | Use for |
 |:--------|:------|:------|:--------|

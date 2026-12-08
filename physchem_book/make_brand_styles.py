@@ -26,6 +26,12 @@ from brand_colors import brand_colors, mix
 HERE = Path(__file__).parent
 HEADER = "Generated from _brand.yml by make_brand_styles.py. Do not edit."
 
+# Bootstrap theme colors that _brand.yml may set (color.primary, …).
+THEME_COLORS = ("primary", "secondary", "success", "info", "warning", "danger")
+# Quarto's built-in callouts and the theme color each one takes.
+CALLOUT_COLORS = {"note": "info", "tip": "success", "warning": "warning",
+                  "important": "danger"}
+
 
 def theme_scss(mode):
     c = brand_colors(mode)
@@ -37,6 +43,9 @@ def theme_scss(mode):
         f"$body-color: {c['foreground']};",
         f"$link-color: {c['link']};",
         f"$headings-color: {c['headings']};",
+        *(f"${name}: {c[name]};" for name in THEME_COLORS if name in c),
+        *(f"$callout-color-{callout}: {c[name]};"
+          for callout, name in CALLOUT_COLORS.items() if name in c),
         *([
             # Used by theme-rules.scss.
             f"$section-number-color: {c['section-number']};",
@@ -113,6 +122,15 @@ def pdf_tex():
     for name in ("link", "recommended-badge", "section-number"):
         if name not in c:
             lines.append(f"\\colorlet{{brand-{name}}}{{brand-foreground}}")
+    # Quarto defines the built-in callout colors in the preamble; replace
+    # them once it is done.
+    callouts = [
+        f"  \\colorlet{{quarto-callout-{callout}-color{frame}}}{{brand-{name}}}%"
+        for callout, name in CALLOUT_COLORS.items() if name in c
+        for frame in ("", "-frame")
+    ]
+    if callouts:
+        lines += ["\\AtBeginDocument{%", *callouts, "}"]
     return "\n".join(lines) + "\n"
 
 

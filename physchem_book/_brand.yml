@@ -30,6 +30,16 @@ color:
     # background and text are mixed from it and the page and text colors.
     recommended-badge: color-3
 
+  # Bootstrap theme colors, in place of Flatly's and Darkly's. They color
+  # Quarto's built-in callouts (note: info, tip: success, warning: warning)
+  # in HTML and PDF, and Bootstrap components such as buttons and alerts.
+  # Danger and the caution and important callouts keep the theme's colors.
+  # Like the page and text colors below, make_brand_styles.py passes them on.
+  primary: color-3
+  success: color-1
+  info: color-6
+  warning: color-7
+
   # Page and text colors of the light theme (Flatly) and the dark theme
   # (Darkly). The text colors are the backgrounds flipped. The themes would
   # override these, so make_brand_styles.py passes them on before each render.
